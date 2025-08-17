@@ -1,0 +1,22 @@
+// proto/monitor.proto
+syntax = "proto3";
+
+// Mensagem de requisição para obter o status de recursos de um nó
+message ResourceRequest {
+  string node_id = 1; // ID do nó que está fazendo a requisição (ex: o líder)
+  int64 lamport_timestamp = 2; // Timestamp do relógio de Lamport do nó que faz a requisição
+}
+
+// Mensagem de resposta contendo o status dos recursos do nó
+message ResourceResponse {
+  float cpu_usage = 1;         // Uso da CPU em porcentagem
+  float memory_usage = 2;      // Uso da memória em porcentagem
+  string uptime = 3;           // Tempo de atividade do sistema (string formatada)
+  int64 lamport_timestamp = 4; // Timestamp do relógio de Lamport do nó no momento da coleta
+}
+
+// Definição do serviço de monitoramento
+service MonitorService {
+  // Método RPC para obter o status de recursos de um nó
+  rpc GetStatus(ResourceRequest) returns (ResourceResponse) {}
+}
